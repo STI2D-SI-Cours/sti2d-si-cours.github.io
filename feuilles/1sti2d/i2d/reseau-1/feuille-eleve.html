@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Réseau 1 : C'est moi ! (feuille élève)</title>
+<style>
+  @page { size: A4; margin: 9mm; }
+  body { font-family: Arial, Helvetica, sans-serif; font-size: 10pt; margin: 0; color: #000; }
+  h1 { font-size: 15pt; margin: 0 0 2mm; }
+  h2 { font-size: 11.5pt; margin: 3mm 0 1mm; border-bottom: 1px solid #000; }
+  .entete { display: flex; justify-content: space-between; margin-bottom: 2mm; }
+  .ligne { border-bottom: 1px dotted #000; height: 6mm; }
+  table { border-collapse: collapse; width: 100%; }
+  td, th { border: 1px solid #000; padding: 1.5mm 2mm; text-align: left; vertical-align: top; }
+  .ip td { height: 5mm; padding: 1mm 2mm; }
+  .grand td { height: 9mm; }
+  .ipconfig { font-family: "Courier New", monospace; font-size: 8.5pt; background: #eee; border: 1px solid #000; padding: 2mm; white-space: pre; }
+  .petit { font-size: 9pt; }
+  .colonnes { display: flex; gap: 5mm; }
+  .colonnes > div { flex: 1; }
+  .ticket { border: 2px dashed #000; padding: 2mm 3mm; margin-top: 3mm; }
+  p { margin: 1.2mm 0; }
+</style>
+</head>
+<body>
+
+<div class="entete">
+  <h1>Réseau 1 : C'est moi !</h1>
+  <div>Prénom : ____________________ Classe : ________</div>
+</div>
+
+<h2>1. Dès que tu t'assois (seul, en silence)</h2>
+<p>Liste tous les appareils connectés à Internet chez toi. Combien y en a-t-il en tout ?</p>
+<div class="ligne"></div>
+<div class="ligne"></div>
+<p>Total : ______ appareils</p>
+
+<h2>2. Valide ou invalide ?</h2>
+<p class="petit">Une adresse IPv4 = 4 nombres de 0 à 255, séparés par des points. Coche, et si elle est invalide, dis pourquoi.</p>
+<table class="ip">
+  <tr><th style="width:30%">Adresse</th><th style="width:10%">Valide</th><th style="width:10%">Invalide</th><th>Pourquoi ?</th></tr>
+  <tr><td><code>192.168.1.25</code></td><td></td><td></td><td></td></tr>
+  <tr><td><code>10.0.0.256</code></td><td></td><td></td><td></td></tr>
+  <tr><td><code>172.16.4</code></td><td></td><td></td><td></td></tr>
+  <tr><td><code>8.8.8.8</code></td><td></td><td></td><td></td></tr>
+  <tr><td><code>192.168.1.1.5</code></td><td></td><td></td><td></td></tr>
+  <tr><td><code>300.12.4.7</code></td><td></td><td></td><td></td></tr>
+</table>
+
+<h2>3. Manip : qui es-tu ?</h2>
+<div class="colonnes">
+  <div>
+    <p class="petit"><b>Sur PC Windows</b> : touche Windows + R, tape <code>cmd</code>, Entrée, puis <code>ipconfig /all</code>. Section <b>Carte réseau sans fil Wi-Fi</b> seulement.<br>
+    <b>Sur tablette</b> : Réglages &gt; Wi-Fi &gt; touche le réseau (ou ⓘ) : « Adresse IP » et « Adresse Wi-Fi » / « Adresse MAC ».<br>
+    <b>Pas de machine ?</b> Lis l'extrait ci-contre.</p>
+  </div>
+  <div>
+<div class="petit"><b>Extrait « Après »</b> (STI2D-LAB). « Avant », au lycée, ce PC avait l'IPv4 <code>10.75.3.118</code> et la même adresse physique.</div>
+<div class="ipconfig">Carte réseau sans fil Wi-Fi :
+
+   Description. . . . . : Intel(R) Wi-Fi 6 AX201
+   Adresse physique . . : 3C-A9-F4-12-8B-07
+   DHCP activé. . . . . : Oui
+   Adresse IPv4. . . . .: 192.168.4.12(préféré)
+   Masque de sous-réseau: 255.255.255.0
+   Passerelle par défaut: 192.168.4.1</div>
+  </div>
+</div>
+
+<table class="grand" style="margin-top:2mm">
+  <tr><th style="width:22%"></th><th>Adresse IP (IPv4)</th><th>Adresse MAC (adresse physique)</th></tr>
+  <tr><td><b>Avant</b><br><span class="petit">Wi-Fi du lycée</span></td><td></td><td></td></tr>
+  <tr><td><b>Après</b><br><span class="petit">Wi-Fi STI2D-LAB</span></td><td></td><td></td></tr>
+</table>
+<p class="petit">Machine utilisée : ☐ PC &nbsp; ☐ tablette &nbsp; ☐ extrait imprimé</p>
+
+<h2>4. Qu'est-ce qui s'est passé ?</h2>
+<p>Qu'est-ce qui a <b>changé</b> ?</p><div class="ligne"></div>
+<p>Qu'est-ce qui n'a <b>pas</b> changé ?</p><div class="ligne"></div>
+<p><b>Qui</b> t'a donné cette nouvelle adresse ?</p><div class="ligne"></div>
+<p class="petit">⭐ Bonus : sur une tablette, l'adresse MAC change souvent elle aussi. Pourquoi, à ton avis ? __________________________________</p>
+
+<div class="ticket">
+  <b>Ticket de sortie.</b> Écris une adresse IP valide et une adresse invalide, et explique pourquoi la seconde est invalide.<br>
+  Valide : ______________________ &nbsp; Invalide : ______________________<br>
+  Pourquoi : ______________________________________________________________
+</div>
+
+</body>
+</html>

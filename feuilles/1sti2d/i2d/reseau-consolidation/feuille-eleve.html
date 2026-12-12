@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>L'adresse IP en binaire (feuille élève)</title>
+<style>
+  @page { size: A4; margin: 10mm; }
+  body { font-family: Arial, Helvetica, sans-serif; font-size: 11pt; margin: 0; color: #000; }
+  h1 { font-size: 16pt; margin: 0 0 1mm; }
+  h2 { font-size: 12pt; margin: 4mm 0 1.5mm; border-bottom: 1px solid #000; }
+  p { margin: 1.8mm 0; }
+  .entete > div { text-align: right; margin-top: 1mm; }
+  .regle { border: 1.5px solid #000; padding: 1.5mm 3mm; margin: 2mm 0; font-size: 10pt; }
+  .trou { display: inline-block; min-width: 20mm; border-bottom: 1px solid #000; }
+  table { border-collapse: collapse; }
+  td, th { border: 1px solid #000; padding: 1mm 2mm; text-align: center; }
+  .ex td { height: 7mm; }
+  .octets td { height: 7mm; width: 5mm; padding: 0; }
+  .octets td:nth-child(8n) { border-right: 2.5px solid #000; }
+  .poids td { width: 12mm; height: 7mm; }
+  code { font-family: "Courier New", monospace; font-size: 11.5pt; }
+  .ticket { border: 2px dashed #000; padding: 2mm 3mm; margin-top: 5mm; }
+</style>
+</head>
+<body>
+
+<div class="entete">
+  <h1>L'adresse IP en binaire</h1>
+  <div>Prénom : __________________ Classe : ______</div>
+</div>
+
+<div class="regle"><b>Stylo bleu</b> : je cherche seul. <b>Vert</b> : je corrige. On ne touche plus au bleu. <b>Toutes les cases, 0 compris.</b></div>
+
+<h2>1. En entrant (seul, en silence, 10 min)</h2>
+<table class="ex">
+  <tr><th style="width:70mm">Calcul</th><th style="width:70mm">Réponse</th></tr>
+  <tr><td><code>00001010</code> en décimal</td><td></td></tr>
+  <tr><td><code>11000000</code> en décimal</td><td></td></tr>
+  <tr><td><code>12</code> en binaire (8 chiffres)</td><td></td></tr>
+  <tr><td><code>3C</code> (hexa) en binaire</td><td></td></tr>
+</table>
+
+<p>Rappel des poids d'un octet :</p>
+<table class="poids">
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<h2>2. Ensemble : <code>192.168.4.12</code></h2>
+<table class="octets">
+  <tr><th colspan="8">192</th><th colspan="8">168</th><th colspan="8">4</th><th colspan="8">12</th></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+<p>Une adresse IPv4 = <span class="trou"></span> octets = <span class="trou"></span> bits.</p>
+
+<h2>3. Seul : <code>10.0.4.3</code></h2>
+<table class="octets">
+  <tr><th colspan="8">10</th><th colspan="8">0</th><th colspan="8">4</th><th colspan="8">3</th></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<h2>4. Dans l'autre sens</h2>
+<p>Retrouve l'adresse IP : <code>10101100 . 00010000 . 11001000 . 00000001</code></p>
+<p>= <span class="trou"></span> . <span class="trou"></span> . <span class="trou"></span> . <span class="trou"></span></p>
+
+<h2>⭐ Si tu as fini</h2>
+<p>Une adresse MAC commence par <code>3C-A9</code>. Écris ces 2 octets en binaire : ________________ ________________</p>
+<p>Combien d'octets dans une adresse MAC complète (<code>3C-A9-F4-12-8B-07</code>) ? ____ Et de bits ? ____</p>
+
+<div class="ticket">
+  <b>Ticket de sortie.</b> Pourquoi un nombre d'une adresse IP ne dépasse-t-il jamais 255 ?<br><br>
+  ____________________________________________________________________________________<br><br>
+  ____________________________________________________________________________________
+</div>
+
+<script src="../../../form.js"></script>
+</body>
+</html>

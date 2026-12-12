@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Trames : de la liaison série au datagramme IP (feuille élève)</title>
+<style>
+  @page { size: A4; margin: 9mm; }
+  body { font-family: Arial, Helvetica, sans-serif; font-size: 10pt; margin: 0; color: #000; }
+  h1 { font-size: 15pt; margin: 0 0 1mm; }
+  h2 { font-size: 11.5pt; margin: 2.4mm 0 1mm; border-bottom: 1px solid #000; }
+  p { margin: 1.2mm 0; }
+  .entete > div { text-align: right; margin-top: 1mm; }
+  .regle { border: 1.5px solid #000; padding: 1.5mm 3mm; margin: 2mm 0; font-size: 9.5pt; }
+  .cours { border: 1px solid #000; background: #f2f2f2; padding: 1.5mm 3mm; margin: 1.5mm 0; }
+  .trou { display: inline-block; min-width: 18mm; border-bottom: 1px solid #000; }
+  table { border-collapse: collapse; }
+  td, th { border: 1px solid #000; padding: 1mm 2mm; text-align: center; }
+  .ex td { height: 5.2mm; padding: 0.6mm 2mm; }
+  .bits td, .bits th { width: 5.2mm; height: 6mm; padding: 0; font-family: "Courier New", monospace; }
+  .bits th.lbl { width: auto; padding: 0 2mm; font-family: Arial, sans-serif; font-size: 8.5pt; }
+  .octets td { height: 6mm; width: 4.6mm; padding: 0; }
+  .octets td:nth-child(8n) { border-right: 2.5px solid #000; }
+  .dg td, .dg th { font-size: 9pt; padding: 0.8mm 1.5mm; }
+  .colonnes { display: flex; gap: 6mm; align-items: flex-start; }
+  .pb { page-break-before: always; }
+  .petit { font-size: 9pt; }
+  .source { font-size: 8pt; color: #444; }
+  code { font-family: "Courier New", monospace; font-size: 10.5pt; }
+  .ticket { border: 2px dashed #000; padding: 2mm 3mm; margin-top: 3mm; }
+</style>
+</head>
+<body>
+
+<!-- ========== RECTO : 1re heure ========== -->
+
+<div class="entete">
+  <h1>Trames : de la liaison série au datagramme IP</h1>
+  <div>Prénom : __________________ Classe : ______</div>
+</div>
+
+<div class="regle"><b>Stylo bleu</b> : je cherche seul. <b>Autre couleur</b> : je corrige. Calculatrice autorisée à partir de la partie 3.</div>
+
+<h2>1. Échauffement (seul, 8 min, sans calculatrice)</h2>
+<table class="ex">
+  <tr><th style="width:62mm">Question</th><th style="width:60mm">Réponse</th></tr>
+  <tr><td style="text-align:left"><code>11001000</code> en décimal</td><td></td></tr>
+  <tr><td style="text-align:left"><code>0x3C</code> en binaire, puis en décimal</td><td></td></tr>
+  <tr><td style="text-align:left">Avec 10 bits, on compte de 0 à …</td><td></td></tr>
+  <tr><td style="text-align:left">Combien de bits pour coder une valeur de 0 à 4095 ?</td><td></td></tr>
+  <tr><td style="text-align:left">Combien d'<b>octets</b> pour transmettre une valeur sur 10 bits ?</td><td></td></tr>
+</table>
+
+<h2>2. Toutes les trames ont la même forme</h2>
+<div class="cours">
+  Pour qu'un récepteur comprenne une suite de bits, on l'<b>encadre</b> : une trame = <span class="trou"></span> (qui, à qui, combien) + <span class="trou"></span> + parfois un <span class="trou"></span> d'erreur.<br>
+  Ranger une trame dans les données d'une autre trame s'appelle l'<span class="trou"></span>.
+</div>
+<table class="ex" style="width:100%">
+  <tr><th style="width:24%">Protocole</th><th style="width:30%">Avant les données</th><th style="width:22%">Données</th><th>Après les données</th></tr>
+  <tr><td>Liaison série (UART)</td><td></td><td>1 octet</td><td></td></tr>
+  <tr><td>Ethernet / Wi-Fi</td><td>MAC destination, MAC source, type</td><td></td><td>FCS (contrôle)</td></tr>
+  <tr><td>IPv4</td><td></td><td>données de l'application</td><td>—</td></tr>
+</table>
+<p class="petit">Attention : IPv4 ne remplace pas Ethernet / Wi-Fi, le datagramme IP <b>voyage dans</b> la trame Ethernet ou Wi-Fi. Dessine l'encapsulation de la valeur 980 envoyée en Wi-Fi (des boîtes dans des boîtes) :</p>
+<div style="height:16mm"></div>
+
+<h2>3. La liaison série asynchrone</h2>
+<div class="cours petit">
+  <b>Au repos</b>, la ligne est à <b>1</b>. <b>Start</b> = un bit à <b>0</b> (le front 1→0 réveille le récepteur). <b>Données</b> : 8 bits, <b>poids faible en premier</b>.
+  <b>Parité paire</b> : l'émetteur met <b>1</b> si la donnée contient un nombre <b>impair</b> de 1, sinon <b>0</b>. Le récepteur compte tous les 1 (données + parité) : le total doit être <b>pair</b>, sinon il y a une erreur. <b>Stop</b> = un bit à <b>1</b> (retour au repos).<br>
+  Pas d'horloge commune : les deux côtés règlent la même vitesse à l'avance (ex. 9600 bit/s). C'est pour ça qu'on dit <i>asynchrone</i>.
+  &nbsp;·&nbsp; ASCII : <code>'0'</code> = 48 … <code>'9'</code> = 57 · <code>'A'</code> = 65 … <code>'Z'</code> = 90 · <code>'a'</code> = 97
+</div>
+
+<p><b>a) Émettre.</b> Envoie la lettre <code>'A'</code> (65) : 8 bits de données, parité paire, 1 stop. Complète la ligne, bit par bit, dans l'ordre d'envoi (d0 = bit de poids faible, envoyé en premier).</p>
+<table class="bits">
+  <tr><th class="lbl">repos</th><th class="lbl">start</th><th>d0</th><th>d1</th><th>d2</th><th>d3</th><th>d4</th><th>d5</th><th>d6</th><th>d7</th><th class="lbl">parité</th><th class="lbl">stop</th><th class="lbl">repos</th></tr>
+  <tr><td>1</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>1</td></tr>
+</table>
+
+<p><b>b) Recevoir.</b> Trame reçue (8 bits, parité paire, 1 stop) : <code>1 1 | 0 | 1 1 0 1 0 0 1 0 | 0 | 1 | 1</code></p>
+<p>Donnée en binaire (ordre habituel) : ______________ = ______ en décimal = ______ en hexa = caractère ______ &nbsp; Parité correcte ? ______</p>
+
+<p><b>c) Erreur ?</b> Trame reçue : <code>1 | 0 | 0 1 0 0 1 1 0 0 | 0 | 1 | 1</code>. Le caractère attendu était <code>'2'</code>.</p>
+<p>Nombre de 1 (données + parité) : ____ → le récepteur ________________________________ . Peut-il savoir quel bit est faux ? ____</p>
+
+<p><b>d) Débit.</b> La liaison tourne à <b>9600 bit/s</b>. Pour 1 octet utile, combien de bits passent sur le fil ? ____ &nbsp;
+Débit utile : ____________ bit/s &nbsp; Efficacité (utile / total) : ______ %</p>
+
+<!-- ========== VERSO : 2e heure ========== -->
+<div class="pb"></div>
+
+<h2>4. Sujet type bac : le robot caddie</h2>
+<p class="source">D'après Bac général SI 2026, jour 2, Métropole, « Robot caddie », questions 1.17-1.18.</p>
+<p>Un robot caddie suit son utilisateur dans un magasin. Il mesure la tension de sa batterie avec un convertisseur analogique-numérique (CAN) <b>10 bits</b> et transmet la valeur numérique <b>N</b> au téléphone de l'utilisateur. Le protocole utilisé est <b>IPv4</b>.</p>
+
+<table class="petit" style="margin:1mm 0">
+  <tr><th>Charge batterie</th><td>100 %</td><td>75 %</td><td>50 %</td><td>10 %</td><td>5 %</td><td>0 %</td></tr>
+  <tr><th>Valeur N du CAN</th><td>1000</td><td>980</td><td>859</td><td>721</td><td>719</td><td>718</td></tr>
+</table>
+
+<p>Le datagramme envoyé a la forme suivante :</p>
+<table class="dg" style="width:100%">
+  <tr><th colspan="7">En-tête IP</th><th>Données</th></tr>
+  <tr><td colspan="2">1 octet</td><td>1 octet</td><td>2 octets</td><td>8 octets</td><td>4 octets</td><td>4 octets</td><td>n octets</td></tr>
+  <tr><td>VER</td><td>HLEN</td><td>TOS</td><td>LT</td><td>non étudié</td><td>IP source</td><td>IP destination</td><td>Données</td></tr>
+  <tr><td>4</td><td>5</td><td>0</td><td>0.X</td><td>…</td><td>192.168.10.2</td><td>10.41.125.115</td><td>a</td></tr>
+</table>
+<p class="petit"><b>VER</b> : version du protocole. <b>HLEN</b> : longueur de l'en-tête, comptée en <b>mots de 32 bits</b>. <b>TOS</b> : priorité du paquet. <b>LT</b> : longueur totale du datagramme (en-tête + données) <b>en octets</b> ; elle tient sur 2 octets, notés 0 et X.</p>
+
+<p><b>Q1.</b> Combien d'octets <b>n</b> faut-il pour envoyer une valeur codée sur 10 bits ? Justifie. ______________________________________________</p>
+<p><b>Q2.</b> Le robot envoie un niveau de charge de <b>75 %</b>. Quelle est la valeur décimale de <b>a</b> ? ______ Écris-la en binaire sur n octets :</p>
+<table class="octets">
+  <tr><th colspan="8">octet 1</th><th colspan="8">octet 2</th></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+<p>En hexadécimal : 0x______</p>
+<p><b>Q3.</b> Taille de l'en-tête en octets : ______ . Vérifie avec HLEN : ______ mots × ______ octets = ______ octets.<br>
+<span class="petit">VER et HLEN se partagent un seul octet : combien de bits pour HLEN ? ____ Valeur maximale de HLEN ? ____ → en-tête de ____ octets au plus.</span></p>
+<p><b>Q4.</b> Valeur décimale de <b>X</b> : ______ (calcul : ________________________)</p>
+<p><b>Q5.</b> Quelle part du datagramme est vraiment utile ? ______ % &nbsp; Compare avec la liaison série (3d) : ______________________________</p>
+<p><b>⭐ Q6.</b> L'adresse de destination <code>10.41.125.115</code> est une adresse <b>privée</b>, comme <code>192.168.x.x</code>. Que faut-il entre le robot et le téléphone pour que le datagramme arrive ? ______________________________________________</p>
+
+<div class="ticket">
+  <b>Ticket de sortie.</b> Le constructeur passe à un CAN <b>12 bits</b>. Que deviennent n et X ? n = ____ &nbsp; X = ____<br>
+  Et avec un capteur sur <b>20 bits</b> ? n = ____ &nbsp; X = ____
+</div>
+
+<script src="../../../form.js"></script>
+</body>
+</html>

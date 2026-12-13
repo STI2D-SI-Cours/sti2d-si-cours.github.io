@@ -18,13 +18,21 @@
     #barre button { font: 13px Arial; padding: 6px 10px; cursor: pointer; }
     #barre span { font: 12px Arial; align-self: center; color: #060; }
     @media print { #barre { display: none; } }
+    .rep.juste { background: #e3f6e8; border-color: #0a7d32; }
+    .rep.faux { background: #fde8e8; border-color: #c62828; }
+    .attendu { color: #0a7d32; font: bold 10pt Arial; margin-left: 1mm; white-space: nowrap; }
+    td .attendu { display: block; margin: 0; }
   `;
   document.head.appendChild(style);
 
   const champ = (cls) => { const i = document.createElement('input'); i.className = 'rep' + (cls ? ' ' + cls : ''); return i; };
 
   // 1. Les trous explicites
-  document.querySelectorAll('.trou').forEach((el) => el.replaceWith(champ()));
+  document.querySelectorAll('.trou').forEach((el) => {
+    const i = champ();
+    if (el.dataset.c != null) { i.dataset.c = el.dataset.c; if (el.dataset.ok != null) i.dataset.ok = el.dataset.ok; }
+    el.replaceWith(i);
+  });
   // 2. Les lignes de réponse
   document.querySelectorAll('.ligne').forEach((el) => {
     const t = document.createElement('textarea'); t.className = 'rep'; el.replaceWith(t);
@@ -76,17 +84,19 @@
 
   // Contexte d'un champ, pour l'export
   const propre = (s) => s.replace(/\s+/g, ' ').trim();
+  const texte = (el) => { const k = el.cloneNode(true); k.querySelectorAll('.attendu').forEach((x) => x.remove()); return propre(k.textContent); };
   function contexte(c) {
     const td = c.closest('td');
     if (td) {
       const cl = td.cloneNode(true);
+      cl.querySelectorAll('.attendu').forEach((x) => x.remove());
       cl.querySelectorAll('.rep').forEach((x) => x.replaceWith(' 【?】 '));
       if (propre(cl.textContent).replace('【?】', '').trim()) return propre(cl.textContent);
       const tr = td.parentElement, table = tr.closest('table');
       const col = [...tr.children].indexOf(td);
-      const ligne = propre(tr.children[0].textContent) || `ligne ${[...table.rows].indexOf(tr)}`;
-      const entete = table.rows[0] && table.rows[0].children[col] ? propre(table.rows[0].children[col].textContent) : `col ${col}`;
-      return `${ligne} × ${entete}`;
+      const ligne = texte(tr.children[0]) || `ligne ${[...table.rows].indexOf(tr)}`;
+      const entete = table.rows[0] && table.rows[0].children[col] ? texte(table.rows[0].children[col]) : `col ${col}`;
+      return entete && entete !== ligne ? `${ligne} × ${entete}` : `${ligne}, case ${col + 1}`;
     }
     let bloc = c.closest('p, .phases > div, th, li');
     if (c.tagName === 'TEXTAREA') {
@@ -95,6 +105,7 @@
     }
     if (!bloc) bloc = c.parentElement;
     const clone = bloc.cloneNode(true);
+    clone.querySelectorAll('.attendu').forEach((x) => x.remove());
     const idx = [...bloc.querySelectorAll('.rep')].indexOf(c);
     clone.querySelectorAll('.rep').forEach((x, k) => x.replaceWith(k === idx ? ' 【?】 ' : ' ___ '));
     return propre(clone.textContent);
@@ -108,17 +119,59 @@
     return h ? propre(h.textContent) : 'En-tête';
   }
 
+  // Correction automatique : seulement si la feuille porte des réponses (data-c).
+  // data-ok : réponses acceptées séparées par « | » (sinon data-c) ; data-ok="*" : pas de correction auto, on affiche la réponse.
+  const attendu = (c) => c.closest('[data-c]');
+  const norm = (v) => v.toLowerCase().replace(/\s+/g, '').replace(/[.,]$/, '').replace(/×/g, 'x');
+  function verdict(c) {
+    const a = attendu(c);
+    if (!a) return null;
+    const ok = a.dataset.ok ?? a.dataset.c;
+    if (ok === '*') return 'comparer';
+    if (!propre(c.value)) return 'vide';
+    return ok.split('|').map(norm).includes(norm(c.value)) ? 'juste' : 'faux';
+  }
+  const corrigeable = champs.some((c) => attendu(c));
+  let corrigee = false;
+  function corriger() {
+    document.querySelectorAll('.attendu').forEach((x) => x.remove());
+    champs.forEach((c) => {
+      c.classList.remove('juste', 'faux');
+      const v = verdict(c);
+      if (!v) return;
+      if (v === 'juste') c.classList.add('juste');
+      else {
+        if (v === 'faux') c.classList.add('faux');
+        const sp = document.createElement('span');
+        sp.className = 'attendu';
+        sp.textContent = (v === 'comparer' ? '≈ ' : '→ ') + attendu(c).dataset.c;
+        c.after(sp);
+      }
+    });
+    corrigee = true;
+  }
+
   function markdown() {
     const titre = propre(document.querySelector('h1').textContent);
     const d = duree();
     let md = `# ${titre} : mes réponses\n\n_Rempli le ${new Date().toLocaleString('fr-FR')}`
       + (d != null ? ` · temps de remplissage : ${Math.round(d / 60)} min` : '') + `_\n`;
     let cur = null;
-    champs.forEach((c) => {
+    const reponses = champs.filter((c) => !c.closest('.entete')); // jamais le prénom dans l'export
+    if (corrigee) {
+      const notes = reponses.map(verdict).filter((v) => v === 'juste' || v === 'faux' || v === 'vide');
+      md += `\nCorrection automatique : ${notes.filter((v) => v === 'juste').length} / ${notes.length} justes`
+        + ` (les calculs et les explications sont à comparer avec la réponse attendue).\n`;
+    }
+    reponses.forEach((c) => {
       const s = section(c);
       if (s !== cur) { md += `\n## ${s}\n\n`; cur = s; }
       const v = propre(c.value) || '_(vide)_';
-      md += `- ${contexte(c)}\n  → **${v}**\n`;
+      const vd = corrigee ? verdict(c) : null;
+      if (vd) {
+        const marque = { juste: '✓ juste', faux: '✗ faux', vide: '✗ pas de réponse', comparer: 'à comparer' }[vd];
+        md += `- ${contexte(c)}\n  - ma réponse : **${v}**\n  - réponse attendue : ${attendu(c).dataset.c}\n  - ${marque}\n`;
+      } else md += `- ${contexte(c)}\n  → **${v}**\n`;
     });
     return md;
   }
@@ -132,7 +185,7 @@
     const blob = new Blob([markdown()], { type: 'text/markdown' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = location.pathname.split('/').slice(-2, -1)[0] + '-reponses.md';
+    a.download = location.pathname.split('/').slice(-2, -1)[0] + (corrigee ? '-copie-corrigee.md' : '-reponses.md');
     a.click();
     info.textContent = 'Téléchargé ✓';
   };
@@ -142,6 +195,12 @@
   const b3 = document.createElement('button');
   b3.textContent = '🗑️ Vider';
   b3.onclick = () => { champs.forEach((c) => (c.value = '')); ecrire(); localStorage.removeItem(KT); info.textContent = 'Vidé'; };
+  if (corrigeable) {
+    const b0 = document.createElement('button');
+    b0.textContent = '✅ Corriger';
+    b0.onclick = () => { corriger(); b1.textContent = '⬇️ Télécharger ma copie corrigée'; info.textContent = 'Corrigé'; };
+    barre.append(b0);
+  }
   barre.append(chrono, info, b1, b2, b3);
   document.body.appendChild(barre);
   if (/[?&]dump\b/.test(location.search)) { const pre = document.createElement('pre'); pre.id = 'dump'; pre.textContent = markdown(); document.body.appendChild(pre); }

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Compter en binaire (feuille élève)</title>
+<style>
+  @page { size: A4; margin: 10mm; }
+  body { font-family: Arial, Helvetica, sans-serif; font-size: 11pt; margin: 0; color: #000; }
+  h1 { font-size: 16pt; margin: 0 0 1mm; }
+  h2 { font-size: 12pt; margin: 4mm 0 1.5mm; border-bottom: 1px solid #000; }
+  p { margin: 1.8mm 0; }
+  .entete { display: flex; justify-content: space-between; align-items: baseline; }
+  .regle { border: 1.5px solid #000; padding: 1.5mm 3mm; margin: 2mm 0; font-size: 10pt; }
+  .trou { display: inline-block; min-width: 16mm; border-bottom: 1px solid #000; }
+  .trou.long { min-width: 110mm; }
+  table { border-collapse: collapse; }
+  td, th { border: 1px solid #000; padding: 0.6mm 2mm; text-align: center; }
+  code { font-family: "Courier New", monospace; font-size: 11.5pt; }
+  .bin td { width: 13mm; height: 6.3mm; font-family: "Courier New", monospace; font-size: 12pt; }
+  .bin td.dec, .bin td.hex { width: 20mm; }
+  .bin th { font-size: 9.5pt; }
+  .bin tr.poids td { border-top: 2.5px solid #000; font-family: Arial, sans-serif; }
+  .bin td.sep { border-left: 2.5px solid #000; }
+  .deux { display: flex; gap: 8mm; align-items: flex-start; }
+  .combi td { width: 18mm; height: 7mm; }
+  .octet td { width: 10mm; height: 7mm; }
+  .octet td:nth-child(5) { border-left: 2.5px solid #000; }
+  .ex td { height: 8mm; }
+  .petit { font-size: 10pt; }
+  .rapide { border: 1px solid #000; padding: 1.5mm 3mm; margin-top: 3mm; font-size: 10pt; }
+  .xxl { border: 2.5px solid #000; padding: 1.5mm 3mm; margin-top: 3mm; }
+  .xxl h2 { border: none; margin-top: 0; }
+  .ticket { border: 2px dashed #000; padding: 2mm 3mm; margin-top: 3mm; }
+  .page2 { break-before: page; }
+  .msg td { width: 26mm; height: 7mm; }
+  .msg td.b { font-family: "Courier New", monospace; font-size: 11.5pt; width: 32mm; }
+  /* Mode corrigé (?corrige) : les réponses en vert dans les cases */
+  .corrige [data-c]::after { content: attr(data-c); color: #0a7d32; font-weight: 700; font-family: Arial, sans-serif; }
+  .corrige .ticket[data-c]::after { display: block; margin-top: 1mm; }
+  .corrige .trou[data-c] { text-align: center; padding: 0 1mm; }
+  .corrige h1::after { content: "  — CORRIGÉ"; color: #0a7d32; }
+</style>
+</head>
+<body>
+<script>if (/[?&]corrige\b/.test(location.search)) document.body.classList.add("corrige");</script>
+
+<div class="entete">
+  <h1>Compter en binaire</h1>
+  <div>Prénom : __________________ Classe : ______</div>
+</div>
+
+<div class="regle"><b>Stylo bleu</b> : je cherche seul. <b>Vert</b> : je corrige. On ne touche plus au bleu. <b>Toutes les cases, 0 compris.</b></div>
+
+<h2>1. En entrant : complète le tableau (seul, en silence, 10 min)</h2>
+<p>Chaque colonne est une lampe : <b>0</b> = éteinte, <b>1</b> = allumée. On compte comme en décimal : quand une colonne est pleine, on repart à 0 et on ajoute 1 à la colonne de gauche.</p>
+
+<div class="deux">
+<table class="bin">
+  <tr><th>lampe 4</th><th>lampe 3</th><th>lampe 2</th><th>lampe 1</th><th class="sep">décimal</th><th>hexa<br><span style="font-weight:normal">(on le fera ensemble)</span></th></tr>
+  <tr><td>0</td><td>0</td><td>0</td><td>0</td><td class="dec sep">0</td><td class="hex" data-c="0"></td></tr>
+  <tr><td>0</td><td>0</td><td>0</td><td>1</td><td class="dec sep">1</td><td class="hex" data-c="1"></td></tr>
+  <tr><td data-c="0"></td><td data-c="0"></td><td data-c="1"></td><td data-c="0"></td><td class="dec sep" data-c="2"></td><td class="hex" data-c="2"></td></tr>
+  <tr><td data-c="0"></td><td data-c="0"></td><td data-c="1"></td><td data-c="1"></td><td class="dec sep" data-c="3"></td><td class="hex" data-c="3"></td></tr>
+  <tr><td data-c="0"></td><td data-c="1"></td><td data-c="0"></td><td data-c="0"></td><td class="dec sep" data-c="4"></td><td class="hex" data-c="4"></td></tr>
+  <tr><td data-c="0"></td><td data-c="1"></td><td data-c="0"></td><td data-c="1"></td><td class="dec sep" data-c="5"></td><td class="hex" data-c="5"></td></tr>
+  <tr><td data-c="0"></td><td data-c="1"></td><td data-c="1"></td><td data-c="0"></td><td class="dec sep" data-c="6"></td><td class="hex" data-c="6"></td></tr>
+  <tr><td data-c="0"></td><td data-c="1"></td><td data-c="1"></td><td data-c="1"></td><td class="dec sep" data-c="7"></td><td class="hex" data-c="7"></td></tr>
+  <tr><td data-c="1"></td><td data-c="0"></td><td data-c="0"></td><td data-c="0"></td><td class="dec sep" data-c="8"></td><td class="hex" data-c="8"></td></tr>
+  <tr><td data-c="1"></td><td data-c="0"></td><td data-c="0"></td><td data-c="1"></td><td class="dec sep" data-c="9"></td><td class="hex" data-c="9"></td></tr>
+  <tr><td data-c="1"></td><td data-c="0"></td><td data-c="1"></td><td data-c="0"></td><td class="dec sep" data-c="10"></td><td class="hex" data-c="A"></td></tr>
+  <tr><td data-c="1"></td><td data-c="0"></td><td data-c="1"></td><td data-c="1"></td><td class="dec sep" data-c="11"></td><td class="hex" data-c="B"></td></tr>
+  <tr><td data-c="1"></td><td data-c="1"></td><td data-c="0"></td><td data-c="0"></td><td class="dec sep" data-c="12"></td><td class="hex" data-c="C"></td></tr>
+  <tr><td data-c="1"></td><td data-c="1"></td><td data-c="0"></td><td data-c="1"></td><td class="dec sep" data-c="13"></td><td class="hex" data-c="D"></td></tr>
+  <tr><td data-c="1"></td><td data-c="1"></td><td data-c="1"></td><td data-c="0"></td><td class="dec sep" data-c="14"></td><td class="hex" data-c="E"></td></tr>
+  <tr><td data-c="1"></td><td data-c="1"></td><td data-c="1"></td><td data-c="1"></td><td class="dec sep" data-c="15"></td><td class="hex" data-c="F"></td></tr>
+  <tr class="poids"><td data-c="8"></td><td data-c="4"></td><td data-c="2"></td><td data-c="1"></td><td class="sep" colspan="2" style="text-align:left">← poids</td></tr>
+</table>
+
+<div>
+  <p><b>Combien de combinaisons ?</b></p>
+  <table class="combi">
+    <tr><th>lampes (bits)</th><th>combinaisons</th></tr>
+    <tr><td>1</td><td data-c="2"></td></tr>
+    <tr><td>2</td><td data-c="4"></td></tr>
+    <tr><td>3</td><td data-c="8"></td></tr>
+    <tr><td>4</td><td data-c="16"></td></tr>
+    <tr><td>8</td><td data-c="256"></td></tr>
+  </table>
+  <p style="margin-top:4mm">Avec 1 lampe de plus, le nombre de combinaisons est multiplié par <span class="trou" data-c="2" data-ok="2|x2|×2|*2|fois2"></span> .</p>
+  <p>★★ Avec <b>n</b> lampes : <span class="trou" data-c="2ⁿ" data-ok="2ⁿ|2^n|2puissancen|2**n|2exposantn"></span> combinaisons.</p>
+  <p>Le poids d'une colonne est <span class="trou" data-c="2"></span> fois celui de la colonne à sa droite.</p>
+  <p style="margin-top:4mm">Avec 8 bits (un <b>octet</b>), on compte de <span class="trou" data-c="0"></span> à <span class="trou" data-c="255"></span> .</p>
+  <div class="rapide"><b>Fini ?</b> Vérifie la colonne décimal, puis retourne la feuille : exercices ★ du verso.</div>
+</div>
+</div>
+
+<div class="page2"></div>
+
+<h2>2. Du binaire au décimal et à l'hexa</h2>
+<p>Poids d'un octet :</p>
+<table class="octet">
+  <tr><td data-c="128"></td><td data-c="64"></td><td data-c="32"></td><td data-c="16"></td><td data-c="8"></td><td data-c="4"></td><td data-c="2"></td><td data-c="1"></td></tr>
+</table>
+
+<p><b>★</b> <code>1110</code> = <span class="trou" data-c="14"></span> en décimal = <span class="trou" data-c="E"></span> en hexa</p>
+<p style="margin-left:5mm">calcul : <span class="trou long" data-c="8 + 4 + 2 = 14" data-ok="*"></span></p>
+
+<p><b>★★</b> <code>11001000</code> = <span class="trou" data-c="200"></span> en décimal</p>
+<p style="margin-left:5mm">calcul : <span class="trou long" data-c="128 + 64 + 8 = 200" data-ok="*"></span></p>
+<p style="margin-left:5mm">En hexa (paquets de 4 bits) : <code>1100</code> → <span class="trou" data-c="C"></span> <code>1000</code> → <span class="trou" data-c="8"></span> donc <code>11001000</code> = <span class="trou" data-c="C8"></span> en hexa</p>
+
+<h2>3. Du décimal au binaire (8 chiffres)</h2>
+<p class="petit">Méthode : du plus grand poids au plus petit, « est-ce que ça rentre ? » oui → 1 et on retire, non → 0.</p>
+<table class="ex">
+  <tr><th style="width:30mm">Nombre</th><th style="width:70mm">Calcul</th><th style="width:60mm">Binaire (8 chiffres)</th></tr>
+  <tr><td><b>★</b> 25</td><td data-c="16 + 8 + 1" data-ok="*"></td><td data-c="00011001"></td></tr>
+  <tr><td><b>★★</b> 172</td><td data-c="128 + 32 + 8 + 4" data-ok="*"></td><td data-c="10101100"></td></tr>
+</table>
+
+<h2>★★★ Le message caché</h2>
+<p>Dans un ordinateur, chaque lettre est un nombre, codé sur un octet. On te donne :</p>
+<table class="msg">
+  <tr><th>lettre</th><th>décimal</th><th>binaire</th></tr>
+  <tr><td>A</td><td>65</td><td class="b">01000001</td></tr>
+  <tr><td>B</td><td>66</td><td class="b">01000010</td></tr>
+</table>
+<p>Voici un message de 5 lettres. Retrouve-le.</p>
+<table class="msg">
+  <tr><th>binaire</th><td class="b">01001000</td><td class="b">01000101</td><td class="b">01001100</td><td class="b">01001100</td><td class="b">01001111</td></tr>
+  <tr><th>décimal</th><td data-c="72"></td><td data-c="69"></td><td data-c="76"></td><td data-c="76"></td><td data-c="79"></td></tr>
+  <tr><th>lettre</th><td data-c="H"></td><td data-c="E"></td><td data-c="L"></td><td data-c="L"></td><td data-c="O"></td></tr>
+</table>
+
+<div class="xxl">
+  <h2>XXL · Pour aller plus loin</h2>
+  <p>1. Combien de bits faut-il, au minimum, pour donner un numéro différent à chacun des 34 élèves de la classe ? <span class="trou" data-c="6 (2⁶ = 64)" data-ok="6|6bits"></span> Et aux 1 300 élèves du lycée ? <span class="trou" data-c="11 (2¹¹ = 2048)" data-ok="11|11bits"></span></p>
+  <p>2. Une adresse IPv4 fait 32 bits. Combien d'adresses différentes existe-t-il ? <span class="trou" data-c="2³² ≈ 4,3 milliards" data-ok="4294967296|2³²|2^32|4,3milliards|4.3milliards|environ4,3milliards|≈4,3milliards"></span><br>
+  Il y a environ 8 milliards d'humains : y a-t-il assez d'adresses pour tout le monde ? <span class="trou" data-c="non (d'où l'IPv6)" data-ok="non|non!"></span></p>
+</div>
+
+<div class="ticket" data-c="On commence à 0 : de 0 à 255, ça fait 256 nombres." data-ok="*">
+  <b>Ticket de sortie.</b> Avec 8 bits, il y a 256 combinaisons, mais le plus grand nombre est 255. Pourquoi ?<br><br>
+  ____________________________________________________________________________________<br><br>
+  ____________________________________________________________________________________
+</div>
+
+<script src="../../../form.js"></script>
+</body>
+</html>
